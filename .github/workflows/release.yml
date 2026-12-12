@@ -33,6 +33,12 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # Do not request the legacy `tools` package: Google removed it from the
+          # SDK repository, so `sdkmanager tools` fails with
+          # "Failed to find package 'tools'". The command line tools that
+          # replace it are installed by the action and added to $PATH.
+          packages: 'platform-tools'
 
       - name: Install Android build tools
         run: sdkmanager --install "platforms;android-34" "ndk;27.0.12077973"
