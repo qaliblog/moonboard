@@ -40,6 +40,12 @@ jobs:
           # replace it are installed by the action and added to $PATH.
           packages: 'platform-tools'
 
+      - name: Route Gradle downloads through a Maven Central mirror
+        run: |
+          # Maven Central rate limits GitHub runner IPs and answers 429.
+          mkdir -p ~/.gradle/init.d
+          cp .github/gradle/maven_central_mirror.gradle ~/.gradle/init.d/
+
       - name: Install Android build tools
         run: sdkmanager --install "platforms;android-34" "ndk;27.0.12077973"
 
